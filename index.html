@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>ZenVeinta | Fibres capillaires, Parfums & Soins</title>
+    <!-- Font Awesome 6 (gratuit, icônes) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, sans-serif;
+        }
+
+        /* Arrière-plan premium avec image et overlay */
+        body {
+            background: url('https://images.pexels.com/photos/3184423/pexels-photo-3184423.jpeg?auto=compress&cs=tinysrgb&w=1600') no-repeat center center fixed;
+            background-size: cover;
+            position: relative;
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(3px);
+            z-index: -1;
+        }
+
+        /* ========== BARRE DE NAVIGATION (logo gauche, navigation droite) ========== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.9rem 5%;
+            background: rgba(255, 248, 240, 0.97);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #e2c7a9;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo i {
+            font-size: 2.2rem;
+            color: #b87c3a;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+        .logo-text {
+            font-size: 1.7rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #3e2a22;
+        }
+        .logo-text span {
+            color: #b87c3a;
+            font-weight: 900;
+        }
+        .nav-right {
+            display: flex;
+            gap: 1.8rem;
+            align-items: center;
+            list-style: none;
+        }
+        .nav-right li a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #2f2a24;
+            transition: 0.2s;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .nav-right li a:hover {
+            color: #b87c3a;
+            transform: translateY(-2px);
+        }
+        .cart-icon {
+            background: #f3eae1;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .cart-icon:hover {
+            background: #e3d5c6;
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 2rem 1rem 1rem;
+            color: white;
+            text-shadow: 0 2px 12px black;
+        }
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0.5rem auto;
+        }
+
+        /* Section produits */
+        .products-section {
+            max-width: 1300px;
+            margin: 1.5rem auto;
+            padding: 1rem 2rem 3rem;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #fff2e6;
+            font-weight: 700;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.4);
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .product-card {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.3);
+            transition: transform 0.25s, box-shadow 0.25s;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 30px 40px -14px black;
+            background: white;
+        }
+        .product-img {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-end;
+            padding: 12px;
+        }
+        .badge {
+            background: #b87c3ad9;
+            color: white;
+            font-weight: bold;
+            padding: 5px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            backdrop-filter: blur(2px);
+        }
+        .product-info {
+            padding: 1.2rem;
+            flex: 1;
+        }
+        .product-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #2c241e;
+        }
+        .product-desc {
+            font-size: 0.85rem;
+            color: #5f5548;
+            margin: 0.5rem 0;
+            line-height: 1.4;
+        }
+        .price {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #aa6f3c;
+            margin: 0.6rem 0;
+        }
+        .btn-order {
+            background: #2f2a24;
+            border: none;
+            color: #ffefdf;
+            padding: 12px 0;
+            font-weight: bold;
+            border-radius: 60px;
+            width: 100%;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .btn-order:hover {
+            background: #b87c3a;
+            color: white;
+            transform: scale(1.02);
+        }
+
+        /* PANIER MODAL (commande en ligne) */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(6px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        .cart-content {
+            background: #fffaf5;
+            max-width: 550px;
+            width: 90%;
+            border-radius: 32px;
+            padding: 1.8rem;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 30px 40px rgba(0,0,0,0.3);
+        }
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #f0e0d0;
+            padding-bottom: 12px;
+            margin-bottom: 1rem;
+        }
+        .cart-header h2 {
+            font-size: 1.7rem;
+            color: #4a2e20;
+        }
+        .close-cart {
+            font-size: 1.8rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        .cart-items {
+            list-style: none;
+            margin-bottom: 1.2rem;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #eedbcb;
+            padding: 8px 0;
+        }
+        .cart-item-info {
+            flex: 2;
+        }
+        .cart-item-qty {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .qty-btn {
+            background: #e8dccc;
+            border: none;
+            width: 28px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .remove-item {
+            background: none;
+            border: none;
+            color: #b87c3a;
+            cursor: pointer;
+            margin-left: 12px;
+            font-size: 1rem;
+        }
+        .cart-total {
+            font-size: 1.4rem;
+            font-weight: 800;
+            text-align: right;
+            margin: 1rem 0;
+            border-top: 2px dashed #e2c7a9;
+            padding-top: 12px;
+        }
+        .validate-order {
+            background: #b87c3a;
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 60px;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .validate-order:hover {
+            background: #9b5e2c;
+        }
+
+        /* BOÎTE D'APPRÉCIATION CLIENTS (avis / témoignages) */
+        .testimonials-section {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 1.5rem;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(8px);
+            border-radius: 48px;
+            color: white;
+        }
+        .testimonials-title {
+            text-align: center;
+            font-size: 1.9rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        .testimonials-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+        .testimonial-card {
+            background: rgba(255, 248, 235, 0.95);
+            border-radius: 28px;
+            padding: 1.2rem;
+            width: 260px;
+            color: #2f2a24;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+        .testimonial-author {
+            font-weight: bold;
+            color: #b87c3a;
+        }
+        .add-review {
+            margin-top: 2rem;
+            text-align: center;
+        }
+        .review-input-area {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 1rem;
+        }
+        .review-input-area input, .review-input-area textarea {
+            padding: 10px;
+            border-radius: 60px;
+            border: none;
+            outline: none;
+            font-size: 0.9rem;
+            background: #fffef7;
+        }
+        .review-input-area textarea {
+            border-radius: 24px;
+            width: 240px;
+            resize: vertical;
+        }
+        .submit-review {
+            background: #b87c3a;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 60px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        footer {
+            background: #1c1814cc;
+            backdrop-filter: blur(4px);
+            text-align: center;
+            padding: 1.5rem;
+            color: #e9dbc9;
+            margin-top: 2rem;
+        }
+        .toast-msg {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2c2822e6;
+            color: #fff0e0;
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-weight: 500;
+            z-index: 2100;
+            opacity: 0;
+            transition: 0.2s;
+            pointer-events: none;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 700px) {
+            .navbar { flex-direction: column; gap: 12px; }
+            .nav-right { gap: 1rem; flex-wrap: wrap; justify-content: center; }
+            .hero h1 { font-size: 1.9rem; }
+        }
+        button { cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">
+        <i class="fas fa-leaf"></i>
+        <div class="logo-text">Zen<span>Veinta</span></div>
+    </div>
+    <ul class="nav-right">
+        <li><a href="#products"><i class="fas fa-store"></i> Boutique</a></li>
+        <li><a href="#avis"><i class="fas fa-comment-dots"></i> Avis clients</a></li>
+        <li><a href="#" id="contactNav"><i class="fas fa-headset"></i> Contact</a></li>
+        <li><div class="cart-icon" id="openCartBtn"><i class="fas fa-shopping-cart"></i> Panier <span id="cartCounter">0</span></div></li>
+    </ul>
+</div>
+
+<div class="hero">
+    <h1><i class="fas fa-spa"></i> ZenVeinta 2.0</h1>
+    <p>Fibres capillaires haute densité • Parfums sensoriels • Laits corps d'exception</p>
+    <p style="font-size: 0.9rem;">✨ Commandez en ligne en toute simplicité ✨</p>
+</div>
+
+<section class="products-section" id="products">
+    <h2 class="section-title">🌿 Nos produits phares 🌿</h2>
+    <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- Boîte d'appréciation clients (avis & témoignages) -->
+<section class="testimonials-section" id="avis">
+    <div class="testimonials-title"><i class="fas fa-star"></i> Vos précieux avis <i class="fas fa-heart" style="color:#ffb347;"></i></div>
+    <div class="testimonials-grid" id="testimonialsList">
+        <!-- avis dynamiques -->
+    </div>
+    <div class="add-review">
+        <h3>💬 Laissez votre appréciation</h3>
+        <div class="review-input-area">
+            <input type="text" id="reviewName" placeholder="Votre nom" style="width: 160px;">
+            <textarea id="reviewMsg" rows="2" placeholder="Votre message ..." style="width: 260px;"></textarea>
+            <button class="submit-review" id="submitReviewBtn"><i class="fas fa-pen-fancy"></i> Publier</button>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2025 ZenVeinta — Fibres capillaires, Parfums & Laits corps — Livraison offerte dès 49€</p>
+    <p><i class="fas fa-lock"></i> Paiement sécurisé | Commandes en ligne 24/7</p>
+</footer>
+
+<div class="toast-msg" id="toastMsg"></div>
+
+<!-- MODAL PANIER (commande en ligne) -->
+<div class="cart-modal" id="cartModal">
+    <div class="cart-content">
+        <div class="cart-header">
+            <h2><i class="fas fa-shopping-basket"></i> Votre panier</h2>
+            <button class="close-cart" id="closeCartBtn">&times;</button>
+        </div>
+        <ul class="cart-items" id="cartItemsList"></ul>
+        <div class="cart-total" id="cartTotalPrice">Total : 0.00 €</div>
+        <button class="validate-order" id="validateOrderBtn"><i class="fas fa-check-circle"></i> Valider la commande</button>
+        <p style="font-size: 0.7rem; text-align: center; margin-top: 12px;">💳 Paiement à la livraison (simulation)</p>
+    </div>
+</div>
+
+<script>
+    // ---------- CATALOGUE PRODUITS ----------
+    const products = [
+        { id: 1, name: "Fibres Capillaires Noir Naturel", desc: "Densité instantanée, résiste au vent, aspect réaliste.", price: 34.90, image: "https://images.pexels.com/photos/3738346/pexels-photo-3738346.jpeg?auto=compress&cs=tinysrgb&w=600", badge: "⭐ Best-seller" },
+        { id: 2, name: "Fibres Blond & Miel", desc: "Idéal cheveux clairs, 100% kératine végétale.", price: 32.90, image: "https://images.pexels.com/photos/3993447/pexels-photo-3993447.jpeg?auto=compress&cs=tinysrgb&w=600", badge: "Haute tenue" },
+        { id: 3, name: "Parfum Oud Mystique", desc: "Boisé, cuir, ambre. 50 ml, tenue longue.", price: 49.00, image: "https://images.pexels.com/photos/965989/pexels-photo-965989.jpeg?auto=compress&cs=tinysrgb&w=600", badge: "Nouveau" },
+        { id: 4, name: "Eau de Parfum Fleur d'Oranger", desc: "Notes florales douces et élégantes, 50ml.", price: 44.90, image: "https://images.pexels.com/photos/3819727/pexels-photo-3819727.jpeg?auto=compress&cs=tinysrgb&w=600", badge: "Féminin" },
+        { id: 5, name: "Lait Corps Karité & Vanille", desc: "Hydratation 24h, peau douce et parfumée. 250ml.", price: 23.90, image: "https://images.pexels.com/photos/4065892/pexels-photo-4065892.jpeg?auto=compress&cs=tinysrgb&w=600", badge: "Vegan" },
+        { id: 6, name: "Lait Corporel Monoi Tiaré", desc: "Texture fondante, senteur exotique. Idéal après-soleil.", price: 24.90, image: "https://images.pexels.com/photos/4397845/pexels-photo-4397845.jpeg?auto=compress&cs=tinysrgb&w=600", badge: "Bio" },
+        { id: 7, name: "Fibres Capillaires Brun Châtain", desc: "Cache parfaitement les zones clairsemées, 25g.", price: 34.50, image: "https://images.pexels.com/photos/3616236/pexels-photo-3616236.jpeg?auto=compress&cs=tinysrgb&w=600", badge: "Camouflage" },
+        { id: 8, name: "Parfum Coton & Musc Blanc", desc: "Doux, frais, réconfortant. 50 ml.", price: 39.90, image: "https://images.pexels.com/photos/3807742/pexels-photo-3807742.jpeg?auto=compress&cs=tinysrgb&w=600", badge: "Délicat" }
+    ];
+
+    // Panier (commande en ligne)
+    let cart = []; // {id, name, price, quantity}
+
+    // Récupération localStorage
+    function loadCart() {
+        const saved = localStorage.getItem("zenveinta_cart2");
+        if(saved) {
+            try {
+                cart = JSON.parse(saved);
+                updateCartUI();
+            } catch(e) {}
+        }
+    }
+    function saveCart() {
+        localStorage.setItem("zenveinta_cart2", JSON.stringify(cart));
+        updateCartUI();
+    }
+
+    function updateCartUI() {
+        const counterSpan = document.getElementById("cartCounter");
+        const totalItems = cart.reduce((acc, item) => acc + item.quantity, 0);
+        if(counterSpan) counterSpan.innerText = totalItems;
+        renderCartModalList();
+    }
+
+    function renderCartModalList() {
+        const container = document.getElementById("cartItemsList");
+        if(!container) return;
+        if(cart.length === 0) {
+            container.innerHTML = "<li style='text-align:center;padding:20px;'>🛒 Votre panier est vide.</li>";
+            document.getElementById("cartTotalPrice").innerText = "Total : 0.00 €";
+            return;
+        }
+        let html = "";
+        let total = 0;
+        cart.forEach((item, idx) => {
+            const itemTotal = item.price * item.quantity;
+            total += itemTotal;
+            html += `
+                <li class="cart-item">
+                    <div class="cart-item-info">
+                        <strong>${item.name}</strong><br>
+                        ${item.price.toFixed(2)}€
+                    </div>
+                    <div class="cart-item-qty">
+                        <button class="qty-btn" data-id="${item.id}" data-delta="-1">-</button>
+                        <span>${item.quantity}</span>
+                        <button class="qty-btn" data-id="${item.id}" data-delta="1">+</button>
+                        <button class="remove-item" data-id="${item.id}"><i class="fas fa-trash-alt"></i></button>
+                    </div>
+                </li>
+            `;
+        });
+        container.innerHTML = html;
+        document.getElementById("cartTotalPrice").innerHTML = `Total : ${total.toFixed(2)} €`;
+        // add event listeners to qty buttons
+        document.querySelectorAll(".qty-btn").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                const id = parseInt(btn.dataset.id);
+                const delta = parseInt(btn.dataset.delta);
+                updateQuantity(id, delta);
+            });
+        });
+        document.querySelectorAll(".remove-item").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                const id = parseInt(btn.dataset.id);
+                removeItemCompletely(id);
+            });
+        });
+    }
+
+    function updateQuantity(id, delta) {
+        const index = cart.findIndex(i => i.id === id);
+        if(index !== -1) {
+            const newQty = cart[index].quantity + delta;
+            if(newQty <= 0) {
+                cart.splice(index,1);
+            } else {
+                cart[index].quantity = newQty;
+            }
+            saveCart();
+            showToastMessage("🔄 Panier mis à jour");
+        }
+    }
+    function removeItemCompletely(id) {
+        cart = cart.filter(i => i.id !== id);
+        saveCart();
+        showToastMessage("🗑️ Article retiré");
+    }
+
+    function addToCart(product) {
+        const existing = cart.find(item => item.id === product.id);
+        if(existing) {
+            existing.quantity += 1;
+        } else {
+            cart.push({ id: product.id, name: product.name, price: product.price, quantity: 1 });
+        }
+        saveCart();
+        showToastMessage(`✔️ ${product.name} ajouté au panier`);
+    }
+
+    function showToastMessage(msg) {
+        const toast = document.getElementById("toastMsg");
+        toast.textContent = msg;
+        toast.style.opacity = "1";
+        setTimeout(() => { toast.style.opacity = "0"; }, 2000);
+    }
+
+    // Générer les cartes produits avec bouton "Acheter"
+    function renderProducts() {
+        const grid = document.getElementById("productsGrid");
+        if(!grid) return;
+        grid.innerHTML = "";
+        products.forEach(prod => {
+            const card = document.createElement("div");
+            card.className = "product-card";
+            card.innerHTML = `
+                <div class="product-img" style="background-image: url('${prod.image}');">
+                    <div class="badge">${prod.badge}</div>
+                </div>
+                <div class="product-info">
+                    <div class="product-title">${prod.name}</div>
+                    <div class="product-desc">${prod.desc}</div>
+                    <div class="price">${prod.price.toFixed(2)}€</div>
+                    <button class="btn-order" data-id="${prod.id}"><i class="fas fa-cart-plus"></i> Acheter</button>
+                </div>
+            `;
+            const btn = card.querySelector(".btn-order");
+            btn.addEventListener("click", (e) => {
+                e.preventDefault();
+                addToCart(prod);
+            });
+            grid.appendChild(card);
+        });
+    }
+
+    // ---------- BOÎTE D'APPRÉCIATION (avis clients) ----------
+    let testimonials = [
+        { name: "Sophie M.", text: "Les fibres capillaires ont changé ma vie ! Résultat bluffant et naturel. Merci ZenVeinta !" },
+        { name: "Lucas R.", text: "Parfum Oud Mystique incroyable, tient toute la journée. Je recommande à 100%." },
+        { name: "Camille D.", text: "Lait corps Karité & Vanille : ma peau est douce et sent divinement bon." }
+    ];
+
+    function renderTestimonials() {
+        const container = document.getElementById("testimonialsList");
+        if(!container) return;
+        container.innerHTML = "";
+        testimonials.forEach(t => {
+            const card = document.createElement("div");
+            card.className = "testimonial-card";
+            card.innerHTML = `
+                <div class="testimonial-text">“${t.text}”</div>
+                <div class="testimonial-author">⭐ ${t.name}</div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    function addTestimonial(name, message) {
+        if(name.trim() === "" || message.trim() === "") {
+            showToastMessage("Merci d'entrer votre nom et votre message !");
+            return false;
+        }
+        testimonials.unshift({ name: name.trim(), text: message.trim() });
+        renderTestimonials();
+        showToastMessage("Merci pour votre précieux avis ! 💖");
+        return true;
+    }
+
+    // Gestion modale panier
+    const modal = document.getElementById("cartModal");
+    const openBtn = document.getElementById("openCartBtn");
+    const closeBtn = document.getElementById("closeCartBtn");
+
+    openBtn.addEventListener("click", () => {
+        renderCartModalList();
+        modal.style.display = "flex";
+    });
+    closeBtn.addEventListener("click", () => { modal.style.display = "none"; });
+    window.addEventListener("click", (e) => { if(e.target === modal) modal.style.display = "none"; });
+
+    // Validation commande (commande en ligne simulée)
+    const validateBtn = document.getElementById("validateOrderBtn");
+    if(validateBtn) {
+        validateBtn.addEventListener("click", () => {
+            if(cart.length === 0) {
+                showToastMessage("Votre panier est vide, ajoutez des produits.");
+                return;
+            }
+            const total = cart.reduce((sum,i)=> sum + (i.price * i.quantity),0).toFixed(2);
+            alert(`✅ Commande validée !\nMontant total : ${total}€\nMerci pour votre achat chez ZenVeinta.\nUn email de confirmation vous sera envoyé (simulation).`);
+            cart = [];
+            saveCart();
+            modal.style.display = "none";
+            showToastMessage("Commande enregistrée ! Livraison sous 3-5 jours.");
+        });
+    }
+
+    // Bouton contact navigation
+    const contactNav = document.getElementById("contactNav");
+    if(contactNav) {
+        contactNav.addEventListener("click", (e) => {
+            e.preventDefault();
+            showToastMessage("📞 Contactez-nous : support@zenveinta.com ou +33 1 23 45 67 89");
+        });
+    }
+
+    // soumission avis
+    const submitReview = document.getElementById("submitReviewBtn");
+    if(submitReview) {
+        submitReview.addEventListener("click", () => {
+            const nameInput = document.getElementById("reviewName");
+            const msgInput = document.getElementById("reviewMsg");
+            addTestimonial(nameInput.value, msgInput.value);
+            nameInput.value = "";
+            msgInput.value = "";
+        });
+    }
+
+    // INIT
+    function init() {
+        loadCart();
+        renderProducts();
+        renderTestimonials();
+        updateCartUI();
+    }
+    init();
+</script>
+</body>
+</html>
